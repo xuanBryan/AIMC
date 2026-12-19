@@ -1,0 +1,71 @@
+% 在 VS Code 的 LaTeX Workshop 中选择 latexmk (xelatex) 编译。
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[noadjust,nospace]{cite}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={引言}}
+\pagestyle{plain}
+
+\begin{document}
+
+\section*{引言}
+
+典型前馈神经网络的隐藏层将线性加权求和与非线性激活相结合，使多层网络能够表示复杂的非线性映射\cite{goodfellow2016}。如何高效实现这两类运算，是神经网络加速器设计中的基本问题。通过建立数学变量与物理量之间的对应关系，可以利用器件和电路的物理响应直接实现特定运算[\citen{ielmini2018}--\citen{sebastian2020}]。
+
+模拟存算一体（analog in-memory computing，AIMC）利用存储器件的物理特性，在阵列内完成线性加权求和[\citen{ielmini2018}--\citen{sebastian2020}]。以电阻式存储阵列为例，器件的电导既用于表示权重，又在读出时参与输入信号的加权\cite{ielmini2018}。与传统存算分离架构相比，这种计算方式能够减少权重数据在存储单元与计算单元之间的搬运，并利用阵列的并行计算能力提高计算效率\cite{ielmini2018,sebastian2020,sze2017}。近年来，基于不同存储器件的模拟存算一体加速器不断涌现，展现出在神经网络推理中实现高能效计算的潜力[\citen{wan2022}--\citen{legallo2023}]。
+
+模拟存储阵列完成线性加权求和后，如何实现网络所需的非线性变换，是推理加速器设计中的另一项关键问题。不同的激活函数对输入与输出之间的关系有不同要求，而同一种激活函数也可以借助不同的器件物理特性与电路结构实现[\citen{kiani2021}--\citen{oh2021}]。由于器件的非线性响应随工作条件而变化，比较不同实现方式时，需要考察实际电路能否在给定的输入范围内以所需精度逼近目标函数。
+
+即使能够以所需精度实现目标非线性函数，其硬件实现仍需满足与前后级计算模块的连接要求。激活运算的位置和信号的表示形式会影响阵列结果的读出方式及激活结果向下一层的传递方式[\citen{legallo2023}--\citen{kiani2021},\citen{yang2025}]。额外的信号转换、驱动和传输可能抵消激活电路本身的部分节能收益。因此，判断激活模块的局部优势能否转化为系统收益，需要在满足相同任务精度要求的前提下，比较完整推理过程的能耗与时延\cite{wan2022,legallo2023,kiani2021,yang2025}。
+
+本文聚焦模拟存算一体推理加速器中的非线性变换，围绕同一目标函数比较不同的硬件实现。已有综述梳理了存储器件所支持的计算功能\cite{sebastian2020}、神经网络硬件原型中各模块的分工\cite{aguirre2024}及外围电路的开销\cite{miao2026}。在此基础上，本文沿信号路径考察各方案如何读出加权和、完成激活并将结果送入下一层，比较其物理机制、工作条件与接口需求，并结合代表性推理任务分析各类方案的适用范围。
+
+\begin{thebibliography}{99}
+
+\bibitem{goodfellow2016}
+GOODFELLOW I, BENGIO Y, COURVILLE A. Deep Learning[M]. Cambridge, MA: MIT Press, 2016.
+\href{https://www.deeplearningbook.org/contents/mlp.html}{第 6 章 Deep Feedforward Networks}
+
+\bibitem{ielmini2018}
+IELMINI D, WONG H S P. In-memory computing with resistive switching devices[J]. Nature Electronics, 2018, 1: 333–343.
+\href{https://doi.org/10.1038/s41928-018-0092-2}{DOI}
+
+\bibitem{sebastian2020}
+SEBASTIAN A, LE GALLO M, KHADDAM-ALJAMEH R, et al. Memory devices and applications for in-memory computing[J]. Nature Nanotechnology, 2020, 15: 529–544.
+\href{https://doi.org/10.1038/s41565-020-0655-z}{DOI}
+
+\bibitem{sze2017}
+SZE V, CHEN Y H, YANG T J, et al. Efficient processing of deep neural networks: A tutorial and survey[J]. Proceedings of the IEEE, 2017, 105(12): 2295–2329.
+\href{https://doi.org/10.1109/JPROC.2017.2761740}{DOI}
+
+\bibitem{wan2022}
+WAN W, KUBENDRAN R, SCHAEFER C, et al. A compute-in-memory chip based on resistive random-access memory[J]. Nature, 2022, 608: 504–512.
+\href{https://doi.org/10.1038/s41586-022-04992-8}{DOI}
+
+\bibitem{legallo2023}
+LE GALLO M, KHADDAM-ALJAMEH R, STANISAVLJEVIC M, et al. A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference[J]. Nature Electronics, 2023, 6: 680–693.
+\href{https://doi.org/10.1038/s41928-023-01010-1}{DOI}
+
+\bibitem{kiani2021}
+KIANI F, YIN J, WANG Z, et al. A fully hardware-based memristive multilayer neural network[J]. Science Advances, 2021, 7(48): eabj4801.
+\href{https://doi.org/10.1126/sciadv.abj4801}{DOI}
+
+\bibitem{oh2021}
+OH S, SHI Y, DEL VALLE J, et al. Energy-efficient Mott activation neuron for full-hardware implementation of neural networks[J]. Nature Nanotechnology, 2021, 16: 680–687.
+\href{https://doi.org/10.1038/s41565-021-00874-8}{DOI}
+
+\bibitem{yang2025}
+YANG J, MAO R, JIANG M, et al. Efficient nonlinear function approximation in analog resistive crossbars for recurrent neural networks[J]. Nature Communications, 2025, 16: 1136.
+\href{https://doi.org/10.1038/s41467-025-56254-6}{DOI}
+
+\bibitem{aguirre2024}
+AGUIRRE F, SEBASTIAN A, LE GALLO M, et al. Hardware implementation of memristor-based artificial neural networks[J]. Nature Communications, 2024, 15: 1974.
+\href{https://doi.org/10.1038/s41467-024-45670-9}{DOI}
+
+\bibitem{miao2026}
+MIAO Z, ZHANG S, HONG C, et al. Exploiting static conductance and dynamic switching of memristors for artificial intelligence applications[J]. Electronics, 2026, 15(10): 2028.
+\href{https://doi.org/10.3390/electronics15102028}{DOI}
+
+\end{thebibliography}
+
+\end{document}
